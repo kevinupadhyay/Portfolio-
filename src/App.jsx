@@ -8,7 +8,7 @@ const CLAWCOURT_GITHUB_URL = "https://github.com/TanishqMathur4/ClawMarket";
 const ECOOFFSET_GITHUB_URL = "https://github.com/Harshal6927/ecoOffset";
 const ECOOFFSET_DEVPOST_URL =
   "https://devpost.com/software/ecooffset?_gl=1*4lvpmv*_gcl_au*MTU4NDU2OTI3LjE3ODA3Mjg2MTc.*_ga*MTU0ODgyNzU5My4xNzgwNzI4NjE4*_ga_0YHJK3Y10M*czE3ODA3Mjg2MTckbzEkZzEkdDE3ODA3Mjg2NDkkajI4JGwwJGgw";
-const RESUME_URL = "/Kevin-Upadhyay-Resume.pdf";
+const RESUME_URL = `${import.meta.env.BASE_URL}Kevin-Upadhyay-Resume.pdf`;
 
 const navItems = [
   { id: "spawn", label: "Spawn", icon: "sky" },
