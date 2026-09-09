@@ -50,10 +50,23 @@ const education = [
 
 const experiences = [
   {
+    title: "AI Marketing Ops Specialist (Co-op)",
+    org: "ZenduIT / GoFleet",
+    dates: "August 2026-Present",
+    badge: "ACTIVE",
+    bullets: [
+      "Work across AI automation, marketing operations, knowledge governance, and go-to-market execution.",
+      "Maintain a centralized operating register for initiatives, owners, objectives, KPIs, blockers, experiments, spending, decisions, and next actions.",
+      "Steward approved-knowledge and review processes supporting the Company Brain, emphasizing verified sources, metadata, permissions, freshness, and reusable context.",
+      "Design and improve AI-assisted content and review workflows with goal-specific evaluation, human approval, publishing checks, and performance feedback.",
+      "Coordinate with product, marketing, design, web, paid media, and RevOps teams to move work from evidence and validation through publication and measurement.",
+      "Support website prioritization, product-to-web intake, paid-growth reviews, and controlled go-to-market experiments."
+    ]
+  },
+  {
     title: "VP of Communications",
     org: "Residence Council, UWaterloo",
-    dates: "May 2026-Present",
-    badge: "ACTIVE",
+    dates: "May 2026-August 2026",
     bullets: [
       "Manage communications, branding, and student engagement initiatives for residence-wide events and programming.",
       "Support social media outreach, event promotion, and community engagement strategies.",
@@ -71,16 +84,6 @@ const experiences = [
     ]
   },
   {
-    title: "Research Co-op Student",
-    org: "SARIT @ York University, Lassonde School of Engineering",
-    dates: "Feb 2024-Jun 2024",
-    bullets: [
-      "Installed, tested, and troubleshot 5+ vehicle systems and related code.",
-      "Created technical reports and documentation to track system functionality and project progress.",
-      "Developed hands-on experience in soldering, electronics, wiring, and cable management."
-    ]
-  },
-  {
     title: "Volunteer - Summer Experience",
     org: "SARIT, York University",
     dates: "Jul 2024-Aug 2024",
@@ -88,6 +91,16 @@ const experiences = [
       "Worked on practical applications involving electronics and Python programming.",
       "Collaborated with team members to improve vehicle system functionality through technical problem-solving.",
       "Completed hands-on engineering and programming activities in a university lab environment."
+    ]
+  },
+  {
+    title: "Research Co-op Student",
+    org: "SARIT @ York University, Lassonde School of Engineering",
+    dates: "Feb 2024-Jun 2024",
+    bullets: [
+      "Installed, tested, and troubleshot 5+ vehicle systems and related code.",
+      "Created technical reports and documentation to track system functionality and project progress.",
+      "Developed hands-on experience in soldering, electronics, wiring, and cable management."
     ]
   }
 ];
