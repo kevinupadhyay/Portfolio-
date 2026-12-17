@@ -31,7 +31,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: 0;
   background: #0c1118;
   color: var(--ink);
   font-family: var(--body);
@@ -130,6 +130,10 @@ main {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.nav .mobile-links {
+  display: none;
 }
 
 .nav nav button {
@@ -298,7 +302,7 @@ main {
 .hero-content {
   position: relative;
   z-index: 3;
-  max-width: min(840px, calc(100vw - 180px));
+  max-width: min(944px, calc(100vw - 180px));
   margin: 0;
   padding-right: clamp(24px, 6vw, 88px);
   text-align: left;
@@ -413,7 +417,11 @@ main {
 }
 
 .pixel-button.green {
-  background: #2e9c38;
+  background: #196824;
+}
+
+.pixel-button.blue {
+  background: #09527d;
 }
 
 .pixel-button.brown {
@@ -1096,9 +1104,45 @@ main {
   box-shadow: 0 -10px 0 -2px #251508;
 }
 
+.icon-football {
+  background: #58b657;
+}
+
+.icon-football::before {
+  width: 36px;
+  height: 36px;
+  background: #142737;
+  clip-path: polygon(25% 0,75% 0,75% 8%,92% 8%,92% 25%,100% 25%,100% 75%,92% 75%,92% 92%,75% 92%,75% 100%,25% 100%,25% 92%,8% 92%,8% 75%,0 75%,0 25%,8% 25%,8% 8%,25% 8%);
+}
+
+.icon-football::after {
+  width: 30px;
+  height: 30px;
+  clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%);
+  background:
+    linear-gradient(#142737 0 0) center / 10px 10px,
+    linear-gradient(#142737 0 0) 0 0 / 10px 8px,
+    linear-gradient(#142737 0 0) 100% 0 / 10px 8px,
+    linear-gradient(#142737 0 0) 0 100% / 10px 8px,
+    linear-gradient(#142737 0 0) 100% 100% / 10px 8px,
+    #fffefa;
+  background-repeat: no-repeat;
+}
+
+.icon-lightning {
+  background: #173655;
+}
+
+.icon-lightning::before {
+  width: 32px;
+  height: 38px;
+  background: #ffdf48;
+  clip-path: polygon(50% 0,90% 0,60% 40%,96% 40%,25% 100%,40% 58%,5% 58%);
+}
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -1155,7 +1199,7 @@ main {
 }
 
 .project-card:hover,
-.project-card:focus-visible {
+.project-card:focus-within {
   transform: translateY(-6px);
   outline: 0;
   filter: saturate(1.16);
@@ -1166,7 +1210,7 @@ main {
 }
 
 .project-card:hover::after,
-.project-card:focus-visible::after {
+.project-card:focus-within::after {
   opacity: 1;
   transform: scale(1);
 }
@@ -1179,9 +1223,27 @@ main {
   margin-top: 0;
 }
 
-.project-card ul {
-  margin: 16px 0 0;
-  padding-left: 20px;
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.inspect-label::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  cursor: inherit;
+}
+
+.project-links a {
+  position: relative;
+  color: #053b43;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 850;
+  padding: 6px 0;
 }
 
 .inspect-label {
@@ -1198,18 +1260,16 @@ main {
 }
 
 .project-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: grid;
-  place-items: center;
-  padding: 22px;
+  overflow-wrap: anywhere;
+  width: min(920px, calc(100% - 32px));
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
 }
 
-.project-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
+.project-modal::backdrop {
   background:
     radial-gradient(circle at 50% 35%, rgba(38, 215, 208, 0.2), transparent 34%),
     rgba(0, 0, 0, 0.72);
@@ -1328,7 +1388,8 @@ main {
 
 .inventory-section li {
   color: #2b1808;
-  font-weight: 750;
+  font-weight: 550;
+  margin-top: 8px;
 }
 
 .inventory-actions {
@@ -2974,6 +3035,10 @@ body.reveal-ready .reveal.visible {
     display: none;
   }
 
+  .nav .mobile-links {
+    display: flex;
+  }
+
   .two-col,
   .education-grid,
   .skills-grid,
@@ -3013,11 +3078,83 @@ body.reveal-ready .reveal.visible {
   }
 
   .hero-actions {
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  .hero-actions .pixel-button {
+    font-size: clamp(.53rem, 2.6vw, .7rem);
+    padding-inline: 5px;
+  }
+
+  .sun {
+    top: 86px;
+    right: 6%;
+    width: 58px;
+    height: 58px;
+  }
+
+  .cloud-b {
+    top: 565px;
+  }
+
+  .nav {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  .nav .mobile-links button {
+    padding: 10px 6px;
+  }
+
+  .spawn-label {
+    font-size: clamp(.6rem, 3vw, .76rem);
   }
 
   .hero h1 {
-    font-size: clamp(2rem, 13vw, 3.7rem);
+    font-size: clamp(1.8rem, 10.6vw, 3.7rem);
+  }
+
+  .project-card {
+    padding: 19px;
+  }
+
+  .inventory-grid {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .inventory-header {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .inventory-header h2,
+  .project-card h2,
+  .pixel-card h2,
+  .section-title p,
+  .accordion-card strong {
+    overflow-wrap: anywhere;
+  }
+
+  .inventory-grid .project-slot {
+    display: none;
+  }
+
+  .inventory-section {
+    margin: 0 12px 16px;
+    padding: 12px;
+  }
+
+  .inventory-section ul {
+    padding-left: 18px;
+  }
+
+  .quick-row {
+    grid-template-columns: 1fr;
+    gap: 1px;
   }
 
   .mining-scrollbar {

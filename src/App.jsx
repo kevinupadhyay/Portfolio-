@@ -1,13 +1,13 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
-const EMAIL = "kevinkdu23@gmail.com";
+const EMAIL = "kevinu2234@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/kevin-upadhyay-45a959294";
 const GITHUB_URL = "https://github.com/kevinupadhyay";
 const PORTFOLIO_REPO_URL = "https://github.com/kevinupadhyay/Portfolio-";
 const CLAWCOURT_GITHUB_URL = "https://github.com/TanishqMathur4/ClawMarket";
 const ECOOFFSET_GITHUB_URL = "https://github.com/Harshal6927/ecoOffset";
-const ECOOFFSET_DEVPOST_URL =
-  "https://devpost.com/software/ecooffset?_gl=1*4lvpmv*_gcl_au*MTU4NDU2OTI3LjE3ODA3Mjg2MTc.*_ga*MTU0ODgyNzU5My4xNzgwNzI4NjE4*_ga_0YHJK3Y10M*czE3ODA3Mjg2MTckbzEkZzEkdDE3ODA3Mjg2NDkkajI4JGwwJGgw";
+const SOCCER_URL = "https://github.com/sbalagan22/Soccer-Forecast";
+const GRIDLOCK_URL = "https://github.com/a1desai/MongoDB-Hackathon";
 const RESUME_URL = `${import.meta.env.BASE_URL}Kevin-Upadhyay-Resume.pdf`;
 
 const navItems = [
@@ -21,22 +21,14 @@ const navItems = [
   { id: "nether-portal", label: "Portal", icon: "netherite" }
 ];
 
-const playerStats = [
-  ["Honour Roll", "Gr 7-12"],
-  ["Certifications", "10+"],
-  ["Leadership", "5+ Roles"],
-  ["Hackathons", "3+"],
-  ["Projects Built", "5+"]
-];
-
 const education = [
   {
     school: "University of Waterloo",
-    degree: "Honours Mathematics Undergraduate",
+    degree: "Honours Mathematics, Co-op",
     date: "Expected Apr 2030",
     location: "Waterloo, ON",
-    tags: ["Hackathons", "AI Agents", "Web Apps"],
-    details: "Areas: CS / AI / Software Dev / Math"
+    tags: ["Mathematics", "Software", "Machine Learning"],
+    details: "President’s Scholarship ($2,000) and Mary N. Bales Entrance Scholarship ($2,500)."
   },
   {
     school: "West Humber Collegiate Institute",
@@ -50,57 +42,49 @@ const education = [
 
 const experiences = [
   {
-    title: "AI Marketing Ops Specialist (Co-op)",
-    org: "ZenduIT / GoFleet",
-    dates: "August 2026-Present",
+    title: "AI Marketing Operations Specialist (Co-op)",
+    org: "GoFleet / ZenduIT",
+    dates: "Aug 2026 – Present",
     badge: "ACTIVE",
     bullets: [
-      "Work across AI automation, marketing operations, knowledge governance, and go-to-market execution.",
-      "Maintain a centralized operating register for initiatives, owners, objectives, KPIs, blockers, experiments, spending, decisions, and next actions.",
-      "Steward approved-knowledge and review processes supporting the Company Brain, emphasizing verified sources, metadata, permissions, freshness, and reusable context.",
-      "Design and improve AI-assisted content and review workflows with goal-specific evaluation, human approval, publishing checks, and performance feedback.",
-      "Coordinate with product, marketing, design, web, paid media, and RevOps teams to move work from evidence and validation through publication and measurement.",
-      "Support website prioritization, product-to-web intake, paid-growth reviews, and controlled go-to-market experiments."
+      "I automated daily reporting for three Google Ads campaigns. Python calculates performance metrics and Claude drafts recommendations for the marketing team to review.",
+      "I built a workflow that turns customer calls into HTML newsletter drafts. Customer Success can now edit and send campaigns in Zoho on their own.",
+      "I published six regional landing pages in WordPress for a reseller campaign."
     ]
   },
   {
     title: "VP of Communications",
-    org: "Residence Council, UWaterloo",
-    dates: "May 2026-August 2026",
+    org: "University of Waterloo Place Residence Council",
+    dates: "May – Aug 2026",
     bullets: [
-      "Manage communications, branding, and student engagement initiatives for residence-wide events and programming.",
-      "Support social media outreach, event promotion, and community engagement strategies.",
-      "Collaborate with executive team members to improve student participation and campus involvement."
+      "I led communications for Bonfire, WATERpaLOOza and Pocket Pals, from the first posters to the post-event surveys."
     ]
   },
   {
-    title: "Ambassador & Campus Manager",
-    org: "Frosh Fest 2025, UWaterloo",
-    dates: "Aug 2025-Apr 2026",
+    title: "Campus Manager & Ambassador",
+    org: "Frosh Fest 2025, Waterloo",
+    dates: "Aug 2025 – Apr 2026",
     bullets: [
-      "Selected as Campus Manager to lead student engagement and marketing outreach initiatives.",
-      "Promote events across social platforms and coordinate residence and community outreach.",
-      "Support branding, communications, and networking initiatives for incoming students."
+      "I worked with residences and student groups to introduce incoming Waterloo students to Frosh Fest."
     ]
   },
   {
-    title: "Volunteer - Summer Experience",
+    title: "Summer Experience Volunteer",
     org: "SARIT, York University",
-    dates: "Jul 2024-Aug 2024",
+    dates: "Jul – Aug 2024",
     bullets: [
-      "Worked on practical applications involving electronics and Python programming.",
-      "Collaborated with team members to improve vehicle system functionality through technical problem-solving.",
-      "Completed hands-on engineering and programming activities in a university lab environment."
+      "I returned to the lab to work on Python prototypes and trace how the vehicle powered its onboard electronics.",
+      "I also helped run hands-on engineering activities for kids at York’s summer camp."
     ]
   },
   {
     title: "Research Co-op Student",
-    org: "SARIT @ York University, Lassonde School of Engineering",
-    dates: "Feb 2024-Jun 2024",
+    org: "SARIT, Lassonde School of Engineering, York University",
+    dates: "Feb – Jun 2024",
     bullets: [
-      "Installed, tested, and troubleshot 5+ vehicle systems and related code.",
-      "Created technical reports and documentation to track system functionality and project progress.",
-      "Developed hands-on experience in soldering, electronics, wiring, and cable management."
+      "I worked with York researchers to test at least five vehicle systems, debugging Python code and checking the wiring between components.",
+      "I helped install a reversing alarm on SARIT 5 and tested a Raspberry Pi camera system that warns the driver as an obstacle gets closer.",
+      "When a GPS receiver wouldn’t start, I tested its connection to the Raspberry Pi and documented what the team still needed to check."
     ]
   }
 ];
@@ -110,19 +94,19 @@ const leadership = [
     icon: "iron-sword",
     title: "President - Chess Club, WHCI",
     dates: "Sep 2024-Jun 2025",
-    text: "Co-founded and led the club. Organized tournaments, training sessions, and fundraising initiatives. Increased student engagement through club events and competitions."
+    text: "Co-founded and led the club. Organized tournaments, training sessions, and fundraising initiatives."
   },
   {
     icon: "book-quill",
     title: "Vice President - Scholarly Service Society Toronto",
     dates: "Sep 2023-Jun 2025",
-    text: "Managed partnerships, volunteer opportunities, and communications. Coordinated volunteer opportunities and Google Classroom communications for 30+ students."
+    text: "Organized volunteer opportunities with community partners and shared them with 30+ students through Google Classroom."
   },
   {
     icon: "written-page",
     title: "Secretary - Model UN Club, WHCI",
     dates: "Sep 2023-Jun 2024",
-    text: "Organized meetings and managed club communications. Designed digital posters and supported social media campaigns. Strengthened leadership and public speaking through conference participation."
+    text: "Organized meetings and managed club communications. Designed digital posters and supported social media campaigns."
   },
   {
     icon: "leather-shield",
@@ -134,91 +118,130 @@ const leadership = [
 
 const projects = [
   {
-    icon: "diamond-item",
-    title: "Kevin Upadhyay Portfolio",
-    org: "Personal Portfolio Website",
-    date: "2026",
+    icon: "football",
+    title: "Soccer Forecast",
+    org: "Team project",
+    date: "Dec 2026",
+    summary: "I built the next-move model for a soccer replay. It predicted both the action and team correctly on 65.1% of plays in one unseen match.",
     bullets: [
-      "Built a Minecraft-inspired interactive portfolio with a custom mining scrollbar, project inspection modals, animated pixel UI, custom cursors, and GitHub Pages deployment.",
-      "Designed the site to make my projects, experience, and contact information more memorable than a standard resume page.",
-      "Deployed using Vite, React, GitHub Actions, and GitHub Pages."
+      "I synced Next Move with the player tracking and the shot and win forecasts across both halves.",
+      "I trained on two annotated matches and tuned on a third. The model ranks 24 outcomes using the current action and pitch location.",
+      "On 2,104 event pairs in a fourth match, accuracy rose from a 34.6% baseline to 65.1%. The top three picks included the correct outcome 85.6% of the time.",
+      "Excluding passes and drives, first-pick accuracy fell to 9.2%."
     ],
-    tags: ["React", "Vite", "GitHub Pages", "GitHub Actions", "UI/UX", "Interactive Portfolio"],
-    links: [{ label: "GitHub", href: PORTFOLIO_REPO_URL }]
+    tags: ["Python", "pandas", "React", "TypeScript"],
+    links: [
+      { label: "GitHub", href: SOCCER_URL },
+      { label: "Test results", href: `${SOCCER_URL}/blob/main/models/next/RESULTS.md` }
+    ]
+  },
+  {
+    icon: "lightning",
+    title: "GridLock",
+    org: "MongoDB Agents in Context",
+    date: "Nov 2026",
+    summary: "What happens if a generator trips during a heat wave? I built the 3D map for our Ontario power grid simulation.",
+    bullets: [
+      "Our team simulated how AI agents could reduce demand by shifting EV charging or adjusting cooling during a power shortage.",
+      "I built the React and Mapbox interface to compare demand across eight simulated regions and zoom into 3D city views.",
+      "I combined local search with Mapbox geocoding so cities and regions are still searchable if the API is unavailable."
+    ],
+    tags: ["React", "Mapbox GL JS", "GeoJSON"],
+    links: [{ label: "GitHub", href: GRIDLOCK_URL }]
   },
   {
     icon: "diamond-item",
     title: "ClawCourt (Agent 58)",
-    org: "OpenClaw Toronto Hackathon",
+    org: "OpenClaw Toronto",
     date: "May 2026",
     awards: "UX Master Award, x402 Master Award",
+    summary: "I built the live ledger for an escrow system where an AI referee checks the work before funds change hands.",
     bullets: [
-      "Designed and developed the live ledger dashboard and real-time visualization layer for an escrow + AI referee workflow system.",
-      "Built a Next.js dashboard featuring transaction lifecycle tracking, settlement monitoring, and AI referee terminal visualization.",
-      "Integrated real-time transaction flows including escrow, validation, release, and refund states."
+      "Our team used the x402 payment protocol and GOAT Network to hold funds while the referee evaluated a delivery.",
+      "I linked the referee’s decision to the blockchain transaction so the audience could follow a payment from deposit to payout or refund on one screen."
     ],
-    tags: ["Next.js", "Real-time", "AI", "Dashboard"],
+    tags: ["Next.js", "TypeScript", "x402"],
     links: [{ label: "GitHub", href: CLAWCOURT_GITHUB_URL }]
   },
   {
     icon: "emerald-item",
-    title: "EcoOffset Chrome Extension",
-    org: "GenAI Genesis Hackathon",
-    date: "2026",
+    title: "EcoOffset",
+    org: "GenAI Genesis",
+    date: "Mar 2026",
+    summary: "A Chrome extension that shows a product’s estimated carbon footprint and lower-impact alternatives right on the shopping page.",
     bullets: [
-      "Built a Chrome extension focused on sustainable shopping and environmental awareness.",
-      "Developed features using React/JavaScript to provide sustainability-focused insights during online shopping.",
-      "Collaborated with teammates to rapidly prototype and present the solution."
+      "I built the React interface that puts estimated emissions and recyclable materials next to the product a shopper is considering.",
+      "Our team went from idea to a working browser demo in one weekend."
     ],
-    tags: ["React", "JavaScript", "Chrome Extension", "Sustainability"],
+    tags: ["React", "JavaScript", "Chrome APIs"],
     links: [
       { label: "GitHub", href: ECOOFFSET_GITHUB_URL },
-      { label: "Devpost", href: ECOOFFSET_DEVPOST_URL }
+      { label: "Devpost", href: "https://devpost.com/software/ecooffset" }
     ]
+  },
+  {
+    icon: "diamond-item",
+    title: "This portfolio",
+    org: "Personal project",
+    date: "2026",
+    summary: "I turned my portfolio into a mining adventure. There’s a hidden challenge if you find the key in the stronghold.",
+    bullets: [
+      "I tied the miner and the blocks in the scrollbar to your position on the page.",
+      "I built the inventory, achievements and a Minesweeper challenge in React. The portal remembers when you’ve collected the pearl."
+    ],
+    tags: ["React", "Vite", "GitHub Pages"],
+    links: [{ label: "GitHub", href: PORTFOLIO_REPO_URL }]
   },
   {
     icon: "redstone-item",
     title: "Memory Match Mania",
-    org: "Personal Project",
+    org: "Personal project",
     date: "Jun 2024",
+    summary: "A card-matching game with adjustable difficulty, sound cues and instant feedback.",
     bullets: [
-      "Developed an interactive Memory Match game using vanilla JavaScript.",
-      "Implemented dynamic card matching mechanics, sound effects, and visual feedback.",
-      "Designed adaptable difficulty levels to support different player skill levels."
+      "I wrote the matching logic in vanilla JavaScript and added sound and visual cues for each attempt.",
+      "I added difficulty settings so players could choose how challenging they wanted each round to be."
     ],
-    tags: ["JavaScript", "Game Dev", "UI/UX"]
+    tags: ["JavaScript", "Game development"]
   },
   {
     icon: "copper-item",
     title: "Family Feud Game",
-    org: "Personal Project",
+    org: "Personal project",
     date: "Jan 2023",
+    summary: "A survey guessing game that runs in the terminal, with multiple difficulty levels.",
     bullets: [
-      "Developed an interactive Family Feud-style game using Python.",
-      "Implemented multiple difficulty levels and responsive game logic.",
-      "Focused on clean code structure and user-friendly CLI interaction."
+      "I used Python to handle player guesses and move the game between rounds.",
+      "I added difficulty settings and prompts to guide players through each turn."
     ],
-    tags: ["Python", "Game Logic", "Multi-level"]
+    tags: ["Python", "Command line"]
   },
   {
     icon: "lapis-item",
     title: "Tic Tac Toe",
-    org: "Personal Project",
+    org: "Personal project",
     date: "Dec 2022",
+    summary: "One of my first Python games and a way to practise object-oriented programming.",
     bullets: [
-      "Created a Tic Tac Toe game in Python using object-oriented programming principles.",
-      "Focused on game mechanics, user interaction, and clean logic implementation.",
-      "Structured codebase using OOP to keep logic modular and maintainable."
+      "I used Python classes to organise the board, handle turns and check for a win."
     ],
-    tags: ["Python", "OOP", "Game Mechanics"]
+    tags: ["Python", "OOP"]
   }
 ];
 
+const playerStats = [
+  ["Projects", projects.length],
+  ["Hackathon awards", 2],
+  ["Co-op roles", 2],
+  ["Leadership roles", "5+"],
+  ["Entrance scholarships", "$4,500"]
+];
+
 const skillGroups = [
-  ["Languages", ["Python", "JavaScript", "TypeScript", "HTML/CSS", "Java", "Racket"]],
-  ["Frameworks & Tools", ["React", "Next.js", "Git", "Fusion 360", "Chrome Extensions"]],
-  ["Engineering", ["Basic Electronics", "Soldering", "Wiring", "Cable Management", "Technical Reports"]],
-  ["Abilities", ["UI/UX Design", "Leadership", "Public Speaking", "Social Media Marketing", "Content Creation", "Team Collaboration", "Technical Communication"]]
+  ["Languages", ["Python", "JavaScript", "TypeScript", "Java", "Racket", "HTML", "CSS"]],
+  ["Web & maps", ["React", "Next.js", "Vite", "Mapbox GL JS", "Chrome Extensions"]],
+  ["Data & automation", ["pandas", "pytest", "Claude", "Google Ads", "Zoho CRM", "WordPress"]],
+  ["Engineering", ["Git", "GitHub Actions", "Raspberry Pi", "Fusion 360", "Soldering", "Wiring"]]
 ];
 
 const certifications = [
@@ -238,9 +261,9 @@ const certifications = [
 
 const awards = [
   ["UX Master Award", "OpenClaw Toronto Hackathon / May 2026", "Won for ClawCourt, an AI referee + escrow dashboard."],
-  ["x402 Master Award", "OpenClaw Toronto Hackathon / May 2026", "Won for real-time transaction lifecycle visualization and settlement monitoring."],
+  ["x402 Master Award", "OpenClaw Toronto Hackathon / May 2026", "Our team used x402 for payments between AI agents."],
   ["Ontario Scholar", "West Humber C.I. / June 2025", "Top academic achievement upon graduation."],
-  ["Hack Canada", "National Hackathon / 2025", "Attended Hack Canada national hackathon event."]
+  ["Entrance Scholarships", "University of Waterloo / 2025", "President’s Scholarship and Mary N. Bales Entrance Scholarship."]
 ];
 
 const trades = [
@@ -252,9 +275,9 @@ const trades = [
 
 const quickInventory = [
   ["Current Spawn", "Waterloo, ON"],
-  ["Class", "Mathematics Student"],
-  ["Build Style", "Hackathons, web apps, extensions, games"],
-  ["Main Quest", "Build useful software and keep leveling up"]
+  ["Class", "Waterloo Math Co-op"],
+  ["Current role", "AI Marketing Operations at GoFleet / ZenduIT"],
+  ["Latest build", "Soccer Forecast"]
 ];
 
 const rewardTypes = ["coal", "iron", "diamond", "emerald", "redstone", "lapis"];
@@ -446,6 +469,10 @@ function Navbar({ active }) {
           </button>
         ))}
       </nav>
+      <nav className="mobile-links" aria-label="Shortcuts">
+        <button type="button" onClick={() => scrollToId("diamond")}>Projects</button>
+        <button type="button" onClick={() => scrollToId("village")}>Contact</button>
+      </nav>
     </header>
   );
 }
@@ -493,11 +520,17 @@ function Hero() {
           <span>KEVIN</span>
           <strong>UPADHYAY</strong>
         </h1>
-        <div className="subtitle-box">Waterloo Math Student / Builder / Researcher / Developer</div>
+        <div className="subtitle-box">Waterloo Math Co-op · Software & Machine Learning</div>
         <div className="hero-actions">
           <button className="pixel-button green" type="button" onClick={() => scrollToId("wood")}>
             START MINING
           </button>
+          <button className="pixel-button blue" type="button" onClick={() => scrollToId("diamond")}>
+            PROJECTS
+          </button>
+          <a className="pixel-button purple" href={RESUME_URL} download>
+            RESUME ↓
+          </a>
           <button className="pixel-button brown" type="button" onClick={() => scrollToId("resume-chest")}>
             OPEN CHEST
           </button>
@@ -516,9 +549,9 @@ function WoodAge() {
         <article className="pixel-card reveal">
           <h2>SPAWN INFO</h2>
           <p>
-            I'm a driven Mathematics student at UWaterloo with a passion for building things - from
-            award-winning hackathon apps to interactive games. I thrive on hard problems, fast
-            collaboration, and leaving things better than I found them.
+            I study math at Waterloo. Lately I’ve been trying to predict the next play in a soccer match
+            and mapping what happens to Ontario’s power grid during a heat wave. You can try my
+            Minesweeper challenge here if you find the portal key.
           </p>
           <div className="quick-inventory" aria-label="Quick Inventory">
             <h3>Quick Inventory</h3>
@@ -571,7 +604,7 @@ function Experience() {
       <div className="accordion">
         {experiences.map((item, index) => (
           <article className={`accordion-card reveal ${open === index ? "open" : ""}`} key={item.title}>
-            <button type="button" onClick={() => setOpen(open === index ? -1 : index)}>
+            <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}>
               <span>
                 <strong>{item.title}</strong>
                 <small>{item.org}</small>
@@ -582,7 +615,7 @@ function Experience() {
                 <b className="expand-arrow">{open === index ? "▲" : "▼"}</b>
               </span>
             </button>
-            <div className="accordion-body">
+            <div className="accordion-body" aria-hidden={open !== index}>
               <ul>
                 {item.bullets.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
@@ -619,45 +652,15 @@ function Projects({ onProjectInspect }) {
 
   const inspectProject = (project) => {
     setSelectedProject(project);
-    onProjectInspect(project.title);
+    onProjectInspect();
   };
-
-  useEffect(() => {
-    if (!selectedProject) return undefined;
-
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") {
-        setSelectedProject(null);
-      }
-    };
-
-    document.body.classList.add("modal-open");
-    window.addEventListener("keydown", closeOnEscape);
-
-    return () => {
-      document.body.classList.remove("modal-open");
-      window.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [selectedProject]);
 
   return (
     <section className="layer layer-diamond" id="diamond">
       <SectionTitle label="[ DIAMOND PROJECTS ]" subtitle="Mine a project block to inspect." />
       <div className="project-grid">
         {projects.map((item) => (
-          <article
-            className="project-card reveal"
-            key={item.title}
-            role="button"
-            tabIndex={0}
-            onClick={() => inspectProject(item)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                inspectProject(item);
-              }
-            }}
-          >
+          <article className="project-card reveal" key={item.title}>
             <div className={`project-icon icon-${item.icon}`} aria-hidden="true"></div>
             <div className="project-card-body">
               <div className="meta-line">
@@ -665,16 +668,27 @@ function Projects({ onProjectInspect }) {
                 <span>{item.org}</span>
               </div>
               <h2>{item.title}</h2>
-              {item.awards && <p className="award-line">Awards: {item.awards}</p>}
-              <ul>
-                {item.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
+              <p>{item.summary}</p>
+              {item.awards && <p className="award-line">{item.awards}</p>}
             </div>
             <div className="project-card-actions">
               <TagRow tags={item.tags} />
-              <div className="inspect-label">Inspect Project</div>
+              <div className="project-links">
+                <button
+                  className="inspect-label"
+                  type="button"
+                  aria-label={`Inspect ${item.title}`}
+                  aria-haspopup="dialog"
+                  onClick={() => inspectProject(item)}
+                >
+                  Inspect
+                </button>
+                {item.links?.map(({ label, href }) => (
+                  <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`${item.title} ${label}`}>
+                    {label} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </article>
         ))}
@@ -1089,16 +1103,35 @@ function NetherPortalBonus({ enderPearlCollected, onAchievement }) {
 }
 
 function ProjectInspectionModal({ project, onClose }) {
+  const dialogRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    document.body.classList.add("modal-open");
+    return () => {
+      dialog.close();
+      document.body.classList.remove("modal-open");
+    };
+  }, []);
+
   return (
-    <div className="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
-      <button className="project-modal-backdrop" type="button" aria-label="Close project inspection" onClick={onClose}></button>
+    <dialog
+      ref={dialogRef}
+      className="project-modal"
+      aria-labelledby="project-modal-title"
+      onCancel={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <article className="inventory-window">
         <div className="inventory-header">
           <div>
             <p>Project Inspection</p>
             <h2 id="project-modal-title">{project.title}</h2>
           </div>
-          <button className="inventory-close" type="button" onClick={onClose} aria-label="Close project inspection">
+          <button className="inventory-close" type="button" autoFocus onClick={onClose} aria-label="Close project inspection">
             X
           </button>
         </div>
@@ -1142,7 +1175,7 @@ function ProjectInspectionModal({ project, onClose }) {
           </div>
         )}
       </article>
-    </div>
+    </dialog>
   );
 }
 
@@ -1218,7 +1251,7 @@ function SkillsAndChest({ enderPearlCollected, onCollectEnderPearl }) {
         <SectionTitle label="[ STRONGHOLD CHEST ]" subtitle="A strange chest waits near the end of the journey..." />
       </div>
       <div className={`resume-chest reveal ${open ? "open" : ""}`} id="resume-chest">
-        <button type="button" className="chest" onClick={openChest} aria-expanded={open}>
+        <button type="button" className="chest" aria-label="Open stronghold chest" onClick={openChest} aria-expanded={open}>
           <span className="chest-lid"></span>
           <span className="chest-base"></span>
           <span className="chest-lock"></span>
@@ -1367,7 +1400,6 @@ export default function App() {
   const scroll = useScrollState();
   const [achievements, setAchievements] = useState([]);
   const [achievementToasts, setAchievementToasts] = useState([]);
-  const [inspectedProjects, setInspectedProjects] = useState([]);
   const [enderPearlCollected, setEnderPearlCollected] = useState(() => {
     try {
       return window.localStorage.getItem("kevin-ender-pearl") === "collected";
@@ -1400,8 +1432,7 @@ export default function App() {
   }, [unlockAchievement]);
 
   const inspectProject = useCallback(
-    (title) => {
-      setInspectedProjects((current) => (current.includes(title) ? current : [...current, title]));
+    () => {
       unlockAchievement("Inspected First Project");
     },
     [unlockAchievement]
@@ -1446,7 +1477,7 @@ export default function App() {
           </p>
           <p>
             <span>Current Quest:</span>
-            <strong>Turning Ideas Into Reality</strong>
+            <strong>Predicting the next play</strong>
           </p>
           <p>
             <span>Status:</span>
