@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-const EMAIL = "kevinkdu23@gmail.com";
+const EMAIL = "kevinu2234@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/kevin-upadhyay-45a959294";
 const GITHUB_URL = "https://github.com/kevinupadhyay";
 const PORTFOLIO_REPO_URL = "https://github.com/kevinupadhyay/Portfolio-";
